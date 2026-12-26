@@ -1,4 +1,11 @@
 
+// A root-relative link opens the drive root when previewing local files.
+if (location.protocol === 'file:') {
+  document.querySelectorAll('a[href="/"]').forEach(link => {
+    link.href = './index.html';
+  });
+}
+
 document.addEventListener('DOMContentLoaded',function(){
  const toggle=document.querySelector('.menu-toggle');
  const nav=document.querySelector('.nav');
@@ -22,9 +29,21 @@ document.addEventListener('DOMContentLoaded',function(){
   let current = 0;
   let timer;
 
-  function showSlide(index) {
+  async function showSlide(index) {
     current = (index + slides.length) % slides.length;
 
+    const target = current;
+    const image = slides[target].querySelector("img");
+    if (image.dataset.srcset) {
+      image.loading = "eager";
+      image.srcset = image.dataset.srcset;
+      image.src = image.dataset.src;
+      delete image.dataset.srcset;
+    }
+    if (target || !image.complete) {
+      try { await image.decode(); } catch { return; }
+      if (target !== current) return;
+    }
     slides.forEach((slide, i) => {
       slide.classList.toggle("active", i === current);
     });
@@ -78,9 +97,21 @@ document.querySelectorAll(".page-banner").forEach(function (hero) {
   let current = 0;
   let timer;
 
-  function showSlide(index) {
+  async function showSlide(index) {
     current = (index + slides.length) % slides.length;
 
+    const target = current;
+    const image = slides[target].querySelector("img");
+    if (image.dataset.srcset) {
+      image.loading = "eager";
+      image.srcset = image.dataset.srcset;
+      image.src = image.dataset.src;
+      delete image.dataset.srcset;
+    }
+    if (target || !image.complete) {
+      try { await image.decode(); } catch { return; }
+      if (target !== current) return;
+    }
     slides.forEach((slide, i) => {
       slide.classList.toggle("active", i === current);
     });

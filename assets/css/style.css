@@ -473,6 +473,7 @@ main {
 
   .production-card:nth-child(n) {
     grid-column: auto;
+    transform: none;
     margin-left: 0;
   }
 }
@@ -484,3 +485,23 @@ main {
     gap: 20px;
   }
 }
+/* Navigation, longer headings and buyer questions */
+.nav a.btn {background:#1559a7;color:#fff;padding:14px 21px}
+.nav a.btn:hover {background:#103e76;color:#fff}
+#home-hero .hero-content {padding-block:64px}
+#home-hero .hero-stats {margin-top:28px}
+#home-hero h1,.page-banner h1,.contact-layout h1 {font-size:clamp(32px,4.7vw,64px);overflow-wrap:anywhere}
+.product-card img {height:auto;aspect-ratio:1;object-fit:contain;background:white}
+.product-card .caption,.contact-layout>* {overflow-wrap:anywhere;min-width:0}
+.faq details {border-bottom:1px solid #cbd9eb;padding:18px 0}
+.faq summary {font-weight:700;cursor:pointer}
+.faq details p {margin:12px 0 0;max-width:74ch}
+@media(max-width:1370px){
+  #home-hero .hero-arrow,.page-banner .page-banner-arrow {top:auto;bottom:12px;transform:none}
+  #home-hero .hero-content,.page-banner .page-banner-content {padding-block:48px 84px}
+}
+@media(max-width:480px){
+  #home-hero h1,.page-banner h1,.contact-layout h1 {font-size:min(8.5vw,34px)}
+  .contact-email {font-size:18px}
+}
+.split > *, .production-card, .production-image {min-width:0}
